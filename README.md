@@ -1,16 +1,10 @@
 # SB-CDM: Stage-Based Contextual Data Minimisation Framework
 
-Reference implementation of the SB-CDM framework presented in:
-
-> **Progressive Data Minimisation for Multi-Regulatory Compliance in Legal Information Systems**
-> Chilakamarri, S., Mouratidis, H., Al-Naday, M.F.H., Barakat, L., & Harrington-Rutterford, L.
-> RCIS 2026
-
 ---
 
 ## Overview
 
-Residential conveyancing transactions generate data elements across up to ten
+Residential conveyancing transactions generate data elements across several
 workflow stages, each carrying obligations under different regulatory frameworks.
 A uniform "keep everything for seven years" policy over-retains data that has no
 ongoing legal basis, exposing clients to unnecessary privacy risk.
