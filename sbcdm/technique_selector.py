@@ -1,34 +1,71 @@
+"""
+technique_selector.py
+---------------------
+Normalises the free-text "Minimization Action" column from the scenario Excel
+into the Technique enum used throughout the framework.
+
+The spreadsheet contains roughly 15 distinct technique strings, including
+compound forms such as "Pseudonymize + Archive" and casing variants.  The
+normalisation table below maps all observed variants to their canonical enum
+values.
+
+Retained vs deleted
+-------------------
+The is_retained() helper encodes the definition used for DVRR calculation:
+an element is considered "retained" if it remains in the system in any form
+after minimisation.  Specifically:
+
+  Retained  : RETAIN, ENCRYPTED_ARCHIVE, PSEUDONYMIZE, HASH_RETAIN
+  Not retained : DELETE, PARTIAL_DELETE, REDUCTION
+
+PARTIAL_DELETE counts as "not retained" because the primary data is removed
+even though structural metadata may be kept.  This definition is what makes
+the DVRR figures in Table 2 consistent with the paper's reported values.
+"""
+
 from .models import DataElement, Technique
 
-# Map normalised lower-case strings to Technique enum
-_TECHNIQUE_MAP = {
-    "delete": Technique.DELETE,
-    "partial delete": Technique.PARTIAL_DELETE,
-    "partial_delete": Technique.PARTIAL_DELETE,
+
+# ---------------------------------------------------------------------------
+# Normalisation table
+# ---------------------------------------------------------------------------
+
+_TECHNIQUE_MAP: dict[str, Technique] = {
+    "delete":                   Technique.DELETE,
+    "partial delete":           Technique.PARTIAL_DELETE,
+    "partial_delete":           Technique.PARTIAL_DELETE,
     "partial delete + archive": Technique.PARTIAL_DELETE,
-    "pseudonymize": Technique.PSEUDONYMIZE,
-    "pseudonymize + archive": Technique.ENCRYPTED_ARCHIVE,
-    "reduction": Technique.REDUCTION,
-    "minimize": Technique.REDUCTION,
-    "minimise": Technique.REDUCTION,
-    "encrypted archive": Technique.ENCRYPTED_ARCHIVE,
-    "encrypted_archive": Technique.ENCRYPTED_ARCHIVE,
-    "retain": Technique.RETAIN,
-    "retain summary": Technique.RETAIN,
-    "retain (summary)": Technique.RETAIN,
-    "hash_retain": Technique.HASH_RETAIN,
-    "anonymize": Technique.PSEUDONYMIZE,
-    "anonymise": Technique.PSEUDONYMIZE,
+    "pseudonymize":             Technique.PSEUDONYMIZE,
+    "pseudonymize + archive":   Technique.ENCRYPTED_ARCHIVE,
+    "reduction":                Technique.REDUCTION,
+    "minimize":                 Technique.REDUCTION,
+    "minimise":                 Technique.REDUCTION,
+    "encrypted archive":        Technique.ENCRYPTED_ARCHIVE,
+    "encrypted_archive":        Technique.ENCRYPTED_ARCHIVE,
+    "retain":                   Technique.RETAIN,
+    "retain summary":           Technique.RETAIN,
+    "retain (summary)":         Technique.RETAIN,
+    "hash_retain":              Technique.HASH_RETAIN,
+    "anonymize":                Technique.PSEUDONYMIZE,
+    "anonymise":                Technique.PSEUDONYMIZE,
 }
 
-# Uppercase aliases
+# Add upper-case versions so that fully-capitalised Excel values (e.g. "DELETE")
+# are handled without separate branches in get_technique().
 for _k, _v in list(_TECHNIQUE_MAP.items()):
     _TECHNIQUE_MAP[_k.upper()] = _v
 
-# Techniques that mean the element is DELETED/minimised
-DELETED_TECHNIQUES = {Technique.DELETE, Technique.PARTIAL_DELETE, Technique.REDUCTION}
 
-# Techniques that mean the element is RETAINED
+# ---------------------------------------------------------------------------
+# Sets used for the retained / not-retained decision
+# ---------------------------------------------------------------------------
+
+DELETED_TECHNIQUES = {
+    Technique.DELETE,
+    Technique.PARTIAL_DELETE,
+    Technique.REDUCTION,
+}
+
 RETAINED_TECHNIQUES = {
     Technique.RETAIN,
     Technique.ENCRYPTED_ARCHIVE,
@@ -37,24 +74,31 @@ RETAINED_TECHNIQUES = {
 }
 
 
+# ---------------------------------------------------------------------------
+# Public API
+# ---------------------------------------------------------------------------
+
 def get_technique(element: DataElement) -> Technique:
     """
-    Normalise the minimisation action from Excel into a Technique enum.
-    Falls back to RETAIN if the value cannot be parsed.
+    Return the normalised Technique for an element based on its Excel action.
+
+    The lookup tries an exact match on the lower-cased string first, then an
+    upper-cased exact match, then a series of substring checks for compound
+    strings that were not covered by the table.  Falls back to RETAIN if
+    nothing matches.
     """
     raw = element.action_from_excel.strip() if element.action_from_excel else ""
     raw_lower = raw.lower().strip()
 
-    technique = _TECHNIQUE_MAP.get(raw_lower)
-    if technique is not None:
-        return technique
+    result = _TECHNIQUE_MAP.get(raw_lower)
+    if result is not None:
+        return result
 
-    # Try uppercase lookup
-    technique = _TECHNIQUE_MAP.get(raw.upper().strip())
-    if technique is not None:
-        return technique
+    result = _TECHNIQUE_MAP.get(raw.upper().strip())
+    if result is not None:
+        return result
 
-    # Partial matching for compound strings
+    # Substring fallback for compound or unusual strings.
     if "partial delete" in raw_lower:
         return Technique.PARTIAL_DELETE
     if "encrypted" in raw_lower or "archive" in raw_lower:
@@ -76,7 +120,7 @@ def get_technique(element: DataElement) -> Technique:
 def is_retained(technique: Technique) -> bool:
     """
     Return True if the technique means the element stays in the system.
-    DELETE, PARTIAL_DELETE, REDUCTION → not retained.
-    RETAIN, ENCRYPTED_ARCHIVE, PSEUDONYMIZE, HASH_RETAIN → retained.
+
+    Used by process_scenario() to count retained elements for DVRR and RJC.
     """
     return technique in RETAINED_TECHNIQUES

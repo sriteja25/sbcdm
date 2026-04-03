@@ -1,5 +1,35 @@
-import json
-from datetime import date, timedelta
+"""
+rule_engine.py
+--------------
+Implements Algorithm 1 — the Rule Engine Decision Flow.
+
+Every data element passes through a fixed five-step pipeline:
+
+  1. Classify       — determine whether the element is Purpose-Served,
+                      Legal-Obligation, or Verification.
+  2. Evaluate trigger — parse the event that initiates minimisation.
+  3. Resolve precedence — identify applicable regulatory frameworks and
+                          determine the governing retention period (Algorithm 2).
+  4. Select technique — get the normalised minimisation technique.
+  5. Record decision — build a MinimisationDecision and an AuditRecord.
+
+During the POC evaluation, steps 1 and 4 use the Excel ground-truth values
+rather than automated inference, so that the metrics reflect the scenario
+data as validated by domain practitioners.  Steps 2, 3, and 5 run the same
+logic regardless of the evaluation mode.
+
+Audit trail
+-----------
+An AuditRecord is produced for every element without exception.  This is the
+architectural guarantee that makes RJC=100% possible — the metric simply
+counts how many retained elements have a non-empty justification, and the
+pipeline always populates that field.
+
+process_scenario() accumulates results into a single dict so that the runner
+script can compute all four metrics in one pass.
+"""
+
+from datetime import date
 from typing import List, Tuple
 
 from .models import DataElement, MinimisationDecision, AuditRecord, Classification, Technique
@@ -9,45 +39,44 @@ from .precedence_resolver import resolve_precedence, parse_retention_days
 from .technique_selector import get_technique, is_retained
 
 
+# ---------------------------------------------------------------------------
+# Single-element processing
+# ---------------------------------------------------------------------------
+
 def process_element(element: DataElement) -> Tuple[MinimisationDecision, AuditRecord]:
     """
-    Algorithm 1: Rule Engine Decision Flow.
+    Run a single DataElement through the full Algorithm 1 pipeline.
 
-    Uses Excel ground truth for classification, trigger, and technique.
-    Validates the pipeline and generates audit records.
-
-    Returns:
-        (MinimisationDecision, AuditRecord)
+    Returns a (MinimisationDecision, AuditRecord) pair.  Neither object is
+    mutated after creation.
     """
-    # 1. Get classification from Excel (ground truth)
+    # Step 1 — classification (Excel ground truth for the POC)
     classification = get_excel_classification(element)
 
-    # 2. Evaluate trigger
+    # Step 2 — trigger evaluation
     trigger_info = evaluate_triggers(element)
 
-    # 3. Get technique from Excel (normalised)
+    # Step 3 — technique from Excel (normalised)
     technique = get_technique(element)
 
-    # 4. Resolve precedence / retention
+    # Step 4 — precedence resolution and retention period
     if classification in (Classification.LEGAL_OBLIGATION, Classification.VERIFICATION):
         precedence = resolve_precedence(element)
-        # Use the Excel retention as the authoritative days if it's more specific
+        # Use the Excel-stated retention as the authoritative figure when it is
+        # non-zero; the resolver's output acts as a cross-check and fallback.
         excel_days = parse_retention_days(element.retention_from_excel)
-        if excel_days > 0:
-            retention_days = excel_days
-        else:
-            retention_days = precedence["retention_period_days"]
+        retention_days = excel_days if excel_days > 0 else precedence["retention_period_days"]
         governing_framework = precedence["governing_framework"]
         justification = element.justification_from_excel or precedence["justification"]
         frameworks = precedence["frameworks"]
     else:
-        # Purpose-Served: short retention from Excel
+        # Purpose-Served elements are governed by GDPR purpose-limitation alone.
         retention_days = parse_retention_days(element.retention_from_excel)
         governing_framework = "GDPR"
-        justification = element.justification_from_excel or "GDPR Art 5(1)(c) - purpose limitation"
+        justification = element.justification_from_excel or "GDPR Art 5(1)(c) — purpose limitation"
         frameworks = [{"name": "GDPR", "days": 365, "justification": "GDPR Art 5(1)(c)"}]
 
-    # 5. Build decision
+    # Step 5 — build decision and audit record
     decision = MinimisationDecision(
         element_id=element.id,
         element_name=element.name,
@@ -61,14 +90,19 @@ def process_element(element: DataElement) -> Tuple[MinimisationDecision, AuditRe
         is_retained=is_retained(technique),
     )
 
-    # 6. Generate audit record
-    audit = generate_audit_record(element, classification, technique, retention_days,
-                                  frameworks, governing_framework, justification)
+    audit = _build_audit_record(
+        element, classification, technique, retention_days,
+        frameworks, governing_framework, justification,
+    )
 
     return decision, audit
 
 
-def generate_audit_record(
+# ---------------------------------------------------------------------------
+# Audit record construction
+# ---------------------------------------------------------------------------
+
+def _build_audit_record(
     element: DataElement,
     classification: Classification,
     technique: Technique,
@@ -78,58 +112,38 @@ def generate_audit_record(
     justification: str,
 ) -> AuditRecord:
     """
-    Generate an immutable audit record matching Section 3.4 format.
+    Construct an immutable AuditRecord in the format described in Section 3.4.
     """
-    # Retention label
-    if retention_days == 0:
-        retention_label = "immediate"
-    elif retention_days <= 14:
-        retention_label = f"{retention_days}d"
+    # Human-readable retention label
+    _YEAR_LABELS = {0: "immediate", 365: "1yr", 730: "2yr", 1825: "5yr",
+                    2190: "6yr", 2555: "7yr", 4380: "12yr"}
+    if retention_days in _YEAR_LABELS:
+        retention_label = _YEAR_LABELS[retention_days]
     elif retention_days < 365:
         retention_label = f"{retention_days}d"
-    elif retention_days < 730:
-        retention_label = "1yr"
-    elif retention_days < 1095:
-        retention_label = "2yr"
-    elif retention_days < 1825:
-        retention_label = f"{retention_days // 365}yr"
-    elif retention_days == 1825:
-        retention_label = "5yr"
-    elif retention_days < 2190:
-        retention_label = f"{retention_days // 365}yr"
-    elif retention_days == 2190:
-        retention_label = "6yr"
-    elif retention_days == 2555:
-        retention_label = "7yr"
-    elif retention_days == 4380:
-        retention_label = "12yr"
     else:
-        years = retention_days // 365
-        retention_label = f"{years}yr"
+        retention_label = f"{retention_days // 365}yr"
 
-    # Framework labels (e.g., "property-12yr", "SRA-6yr", "GDPR-6(1)(c)")
-    framework_labels = []
-    fw_label_map = {
-        "PROPERTY_LAW": "property-12yr",
-        "MLR_2017": "MLR-5yr",
-        "SRA_CODE": "SRA-6yr",
+    # Short framework label for the audit JSON
+    _FW_LABELS = {
+        "PROPERTY_LAW":        "property-12yr",
+        "MLR_2017":            "MLR-5yr",
+        "SRA_CODE":            "SRA-6yr",
         "SRA_CLIENT_ACCOUNTS": "SRA-accounts-6yr",
-        "HMRC": "HMRC-6yr",
-        "GDPR": "GDPR-Art5(1)(c)",
+        "HMRC":                "HMRC-6yr",
+        "GDPR":                "GDPR-Art5(1)(c)",
     }
-    for fw in frameworks:
-        label = fw_label_map.get(fw["name"], fw["name"])
-        framework_labels.append(label)
+    framework_labels = [_FW_LABELS.get(fw["name"], fw["name"]) for fw in frameworks]
 
-    precedence_label_map = {
-        "PROPERTY_LAW": "property",
-        "MLR_2017": "MLR",
-        "SRA_CODE": "SRA",
+    _PRECEDENCE_LABELS = {
+        "PROPERTY_LAW":        "property",
+        "MLR_2017":            "MLR",
+        "SRA_CODE":            "SRA",
         "SRA_CLIENT_ACCOUNTS": "SRA-accounts",
-        "HMRC": "HMRC",
-        "GDPR": "GDPR",
+        "HMRC":                "HMRC",
+        "GDPR":                "GDPR",
     }
-    precedence_label = precedence_label_map.get(governing_framework, governing_framework)
+    precedence_label = _PRECEDENCE_LABELS.get(governing_framework, governing_framework)
 
     return AuditRecord(
         element=element.name,
@@ -142,26 +156,33 @@ def generate_audit_record(
     )
 
 
+# ---------------------------------------------------------------------------
+# Scenario-level processing
+# ---------------------------------------------------------------------------
+
 def process_scenario(elements: List[DataElement]) -> dict:
     """
-    Process all elements in a scenario through the rule engine.
+    Process a list of elements and aggregate results for metric computation.
 
-    Returns:
-        {
-            "decisions": [...],
-            "audit_trail": [...],
-            "summary": {...},
-            "retention_days_list": [...],
-            "element_specific_count": int,
-            "justified_count": int,
-        }
+    Returns
+    -------
+    dict with keys:
+        decisions            : list[MinimisationDecision]
+        audit_trail          : list[AuditRecord]
+        summary              : dict — total_elements, retained, deleted,
+                               by_classification, by_technique
+        retention_days_list  : list[int] — one value per element (for ETR)
+        element_specific_count: int — retained elements with non-baseline period
+                               (for MGI)
+        justified_count      : int — retained elements with non-empty
+                               justification (for RJC)
     """
     from .config import BASELINE_RETENTION_DAYS
 
     decisions = []
     audit_trail = []
-    by_classification = {}
-    by_technique = {}
+    by_classification: dict = {}
+    by_technique: dict = {}
     retained_count = 0
     retention_days_list = []
     element_specific_count = 0
@@ -172,13 +193,13 @@ def process_scenario(elements: List[DataElement]) -> dict:
         decisions.append(decision)
         audit_trail.append(audit)
 
-        # Summary counters
         cls_name = decision.classification.value
-        by_classification[cls_name] = by_classification.get(cls_name, {"total": 0, "retained": 0, "deleted": 0})
+        by_classification.setdefault(cls_name, {"total": 0, "retained": 0, "deleted": 0})
         by_classification[cls_name]["total"] += 1
 
-        tech_name = decision.technique.value
-        by_technique[tech_name] = by_technique.get(tech_name, 0) + 1
+        by_technique[decision.technique.value] = (
+            by_technique.get(decision.technique.value, 0) + 1
+        )
 
         if decision.is_retained:
             retained_count += 1
@@ -186,29 +207,27 @@ def process_scenario(elements: List[DataElement]) -> dict:
         else:
             by_classification[cls_name]["deleted"] += 1
 
-        # Retention days for ETR
         retention_days_list.append(decision.retention_period_days)
 
-        # MGI: element-specific if RETAINED with a period different from the 7yr baseline.
-        # Deleted elements have deletion triggers, not retention periods, so they
-        # are excluded from the element-specific count.
+        # MGI counts retained elements whose statutory period differs from the
+        # 7-year uniform baseline.  Deleted elements are excluded because they
+        # have deletion triggers rather than ongoing retention periods.
         if decision.is_retained and decision.retention_period_days != BASELINE_RETENTION_DAYS:
             element_specific_count += 1
 
-        # RJC: count only retained elements with justification
+        # RJC counts retained elements that carry an explicit justification.
+        # Because the pipeline always populates the justification field, this
+        # count should equal retained_count, giving RJC = 100%.
         if decision.is_retained and decision.justification and decision.justification.strip():
             justified_count += 1
-
-    total = len(elements)
-    deleted_count = total - retained_count
 
     return {
         "decisions": decisions,
         "audit_trail": audit_trail,
         "summary": {
-            "total_elements": total,
+            "total_elements": len(elements),
             "retained": retained_count,
-            "deleted": deleted_count,
+            "deleted": len(elements) - retained_count,
             "by_classification": by_classification,
             "by_technique": by_technique,
         },
@@ -218,15 +237,19 @@ def process_scenario(elements: List[DataElement]) -> dict:
     }
 
 
+# ---------------------------------------------------------------------------
+# Serialisation helper
+# ---------------------------------------------------------------------------
+
 def audit_to_dict(audit: AuditRecord) -> dict:
-    """Convert AuditRecord to JSON-serialisable dict."""
+    """Convert an AuditRecord to a JSON-serialisable dict with today's date."""
     return {
-        "element": audit.element,
+        "element":        audit.element,
         "classification": audit.classification,
-        "frameworks": audit.frameworks,
-        "precedence": audit.precedence,
-        "retention": audit.retention,
-        "justification": audit.justification,
-        "technique": audit.technique,
-        "date": str(date.today()),
+        "frameworks":     audit.frameworks,
+        "precedence":     audit.precedence,
+        "retention":      audit.retention,
+        "justification":  audit.justification,
+        "technique":      audit.technique,
+        "date":           str(date.today()),
     }

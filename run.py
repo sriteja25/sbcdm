@@ -1,20 +1,36 @@
 """
-SB-CDM Framework Runner
+run.py
+------
+Unified entry point for the SB-CDM framework evaluation.
 
-Usage:
-    # Run all scenarios (auto-detects complete vs abandoned):
-    python run.py
+The script loads one or both scenario Excel files, processes every element
+through the rule engine, computes all four metrics, and writes JSON audit
+trails to the output/ directory.
 
-    # Simulate an abandoned transaction by capping at a stage:
-    python run.py --abandon-at pre_exchange
-    python run.py --abandon-at risk_assessment
+Complete and abandoned (edge-case) transactions use exactly the same pipeline.
+The only difference is which elements are fed into process_scenario():
 
-    # Run a single file:
-    python run.py --file data/purchasescenariotemplate.xlsx
+  - A complete transaction loads all steps from the workbook.
+  - An abandoned transaction loads only the steps up to and including the
+    stage at which the transaction stopped.
 
-Available stages:
-    initial_quote, instructions, conflict_check, risk_assessment,
-    pre_exchange, exchange, completion, post_completion
+The runner detects which case applies by inspecting the highest stage present
+in the loaded elements:
+
+  completion or post_completion  →  "Complete transaction"
+  anything earlier               →  "Abandoned at <stage>"
+
+Usage
+-----
+  python run.py                                  # evaluate both scenario files
+  python run.py --file data/purchase...xlsx      # single file
+  python run.py --abandon-at pre_exchange        # survey/enquiry failure
+  python run.py --abandon-at risk_assessment     # AML/KYC flag
+
+Available stages
+----------------
+  initial_quote, instructions, conflict_check, risk_assessment,
+  pre_exchange, exchange, completion, post_completion
 """
 
 import argparse

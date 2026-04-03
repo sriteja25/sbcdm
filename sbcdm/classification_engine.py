@@ -1,7 +1,40 @@
+"""
+classification_engine.py
+------------------------
+Implements the data classification step from Algorithm 1 (line 6).
+
+Each element is placed into one of three categories defined in Table 1 of the
+paper.  Two classification paths are provided:
+
+  get_excel_classification()  — uses the ground-truth label recorded in the
+                                scenario Excel (used during the POC evaluation).
+
+  classify_element()          — automated keyword matching against the element
+                                name; intended to demonstrate how classification
+                                would work in a production system without
+                                manually labelled data.
+
+Keyword matching logic
+----------------------
+Verification keywords are tested first because they are more specific than the
+Legal-Obligation keywords (e.g. "source of funds" would otherwise match the
+Legal-Obligation list via "funds").  If no keywords match, the element defaults
+to Legal-Obligation — a deliberately conservative choice described in
+Section 5.2 of the paper: ambiguous elements stay in the system until a
+practitioner reviews them.
+"""
+
 from .models import DataElement, Classification
 
-# Keywords for Legal-Obligation classification (case-insensitive)
-LEGAL_OBLIGATION_KEYWORDS = [
+
+# ---------------------------------------------------------------------------
+# Keyword lists (case-insensitive substring matching)
+# ---------------------------------------------------------------------------
+
+# Elements whose name contains any of these strings are classified as
+# Legal-Obligation.  The list covers the terminology encountered across both
+# the sale and purchase scenario templates.
+_LEGAL_OBLIGATION_KEYWORDS = [
     "contract", "deed", "mortgage", "exchange memorandum", "completion statement",
     "sdlt", "ltt", "tax", "hmrc", "accounts", "bill", "invoice", "interest calculation",
     "instruction letter", "client file", "correspondence", "matter reference",
@@ -17,16 +50,19 @@ LEGAL_OBLIGATION_KEYWORDS = [
     "audit log", "lender authority signature",
 ]
 
-# Keywords for Verification classification
-VERIFICATION_KEYWORDS = [
+# Elements whose name contains any of these strings are classified as
+# Verification.  This list is checked before Legal-Obligation.
+_VERIFICATION_KEYWORDS = [
     "client identification", "id document", "passport", "driving licence",
     "proof of address", "source of funds", "bank statement", "sof", "kyc",
     "verification", "digital signature", "consent record", "identity",
     "client data - id",
 ]
 
-# Keywords for Purpose-Served classification
-PURPOSE_SERVED_KEYWORDS = [
+# Elements whose name contains any of these strings are classified as
+# Purpose-Served.  Only reached if neither Verification nor Legal-Obligation
+# keywords matched.
+_PURPOSE_SERVED_KEYWORDS = [
     "session", "otp", "reminder", "form step", "form tracking", "draft",
     "preliminary", "access data", "diary", "checklist", "coordination",
     "notification", "search ordering", "tracking", "email", "phone",
@@ -37,61 +73,68 @@ PURPOSE_SERVED_KEYWORDS = [
 ]
 
 
+# ---------------------------------------------------------------------------
+# Public API
+# ---------------------------------------------------------------------------
+
 def classify_element(element: DataElement) -> Classification:
     """
-    Classify using keyword matching (Algorithm 1, line 6).
-    Normalises: 'Transaction' and 'Trasnaction' both map to Purpose-Served.
+    Classify an element using keyword matching against its name.
 
-    CRITICAL DEFAULT: If no keyword matches, classify as Legal-Obligation.
+    Precedence: Verification → Legal-Obligation → Purpose-Served → default.
+    The default is Legal-Obligation (conservative — see Section 5.2).
     """
     name_lower = element.name.lower()
 
-    # Check Verification first (more specific)
-    for kw in VERIFICATION_KEYWORDS:
+    for kw in _VERIFICATION_KEYWORDS:
         if kw in name_lower:
             return Classification.VERIFICATION
 
-    # Check Legal-Obligation
-    for kw in LEGAL_OBLIGATION_KEYWORDS:
+    for kw in _LEGAL_OBLIGATION_KEYWORDS:
         if kw in name_lower:
             return Classification.LEGAL_OBLIGATION
 
-    # Check Purpose-Served
-    for kw in PURPOSE_SERVED_KEYWORDS:
+    for kw in _PURPOSE_SERVED_KEYWORDS:
         if kw in name_lower:
             return Classification.PURPOSE_SERVED
 
-    # Default: Legal-Obligation (Section 5.2)
+    # Conservative default — flag for practitioner review
     return Classification.LEGAL_OBLIGATION
 
 
 def get_excel_classification(element: DataElement) -> Classification:
     """
-    Get classification directly from Excel (ground truth for POC evaluation).
+    Return the classification recorded in the Excel scenario template.
+
+    This is the ground-truth path used during the POC evaluation.  If the
+    Excel value cannot be mapped (e.g. an unrecognised string slipped through
+    normalisation), the function falls back to keyword-based classification
+    rather than raising an error.
     """
     raw = element.classification_from_excel.strip()
     mapping = {
-        "Purpose-Served": Classification.PURPOSE_SERVED,
+        "Purpose-Served":  Classification.PURPOSE_SERVED,
         "Legal-Obligation": Classification.LEGAL_OBLIGATION,
-        "Verification": Classification.VERIFICATION,
+        "Verification":    Classification.VERIFICATION,
     }
     result = mapping.get(raw)
     if result is None:
-        # Fallback to keyword-based with Legal-Obligation default
         return classify_element(element)
     return result
 
 
 def compare_classifications(element: DataElement) -> dict:
     """
-    Compare automated keyword classification with Excel ground truth.
+    Compare the automated keyword classification against the Excel ground truth.
 
-    Returns:
-        {
-            "excel": Classification,
-            "automated": Classification,
-            "match": bool
-        }
+    Useful for evaluating how well the keyword lists generalise to new data.
+
+    Returns
+    -------
+    dict with keys:
+        excel     : Classification  — ground-truth label from the spreadsheet
+        automated : Classification  — label produced by keyword matching
+        match     : bool            — True if both labels agree
     """
     excel_cls = get_excel_classification(element)
     auto_cls = classify_element(element)

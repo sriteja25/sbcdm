@@ -1,128 +1,152 @@
 # SB-CDM: Stage-Based Contextual Data Minimisation Framework
 
-Implementation of the SB-CDM framework from:
+Reference implementation of the SB-CDM framework presented in:
 
-> **Progressive Data Minimisation for Multi-Regulatory Compliance in Legal Information Systems**  
-> Chilakamarri, S., Mouratidis, H., Al-Naday, M.F.H., Barakat, L., & Harrington-Rutterford, L.  
+> **Progressive Data Minimisation for Multi-Regulatory Compliance in Legal Information Systems**
+> Chilakamarri, S., Mouratidis, H., Al-Naday, M.F.H., Barakat, L., & Harrington-Rutterford, L.
 > RCIS 2026
 
-## Quick Start
+---
 
-```bash
-pip install -r requirements.txt
-python run.py
-```
+## Overview
 
-## What This Does
+Residential conveyancing transactions generate data elements across up to ten
+workflow stages, each carrying obligations under different regulatory frameworks.
+A uniform "keep everything for seven years" policy over-retains data that has no
+ongoing legal basis, exposing clients to unnecessary privacy risk.
 
-Processes residential conveyancing transaction data through the SB-CDM
-rule engine, demonstrating progressive data minimisation across multi-stage
-legal workflows while maintaining compliance with five regulatory frameworks
-(GDPR, MLR 2017, SRA, Property Law, HMRC).
+SB-CDM addresses this by classifying each element according to its continuing
+legal necessity at every stage, resolving which regulatory framework governs
+its retention period, selecting an appropriate minimisation technique, and
+recording every decision in an immutable audit trail.
 
-Each data element in the conveyancing transaction is classified, evaluated
-against applicable regulatory retention requirements, assigned a minimisation
-technique, and given a retention period governed by the most restrictive
-applicable framework. Every decision produces an immutable JSON audit record.
+The framework supports five regulatory frameworks simultaneously:
 
-## Repository Contents
+| Framework | Retention | Reference |
+|-----------|-----------|-----------|
+| GDPR | 1 year (default) | Article 5(1)(e) |
+| Money Laundering Regulations 2017 | 5 years | Regulation 40 |
+| SRA Code of Conduct | 6 years | Paragraph 8.3 |
+| HMRC Self-Assessment | 6 years | — |
+| Limitation Act 1980 (property) | 12 years | Section 8(1) |
+
+When multiple frameworks apply to a single element, the most restrictive
+(longest) requirement governs — the monotonicity property from Algorithm 2.
+
+---
+
+## Repository Layout
 
 ```
 sbcdm/
-├── sbcdm/                        # Core framework modules
-│   ├── config.py                 # Stage definitions, retention constants
+├── sbcdm/
+│   ├── config.py                 # Stage order, retention constants, thresholds
 │   ├── models.py                 # DataElement, MinimisationDecision, AuditRecord
-│   ├── data_loader.py            # Excel → DataElement loading
-│   ├── classification_engine.py  # Algorithm 1 — Classification
-│   ├── trigger_engine.py         # Algorithm 1 — Trigger evaluation
-│   ├── precedence_resolver.py    # Algorithm 2 — Multi-regulatory precedence
-│   ├── technique_selector.py     # Minimisation technique normalisation
-│   ├── rule_engine.py            # Algorithm 1 — Full pipeline + audit
+│   ├── data_loader.py            # Excel → DataElement; handles section headers
+│   ├── classification_engine.py  # Algorithm 1 — keyword classification
+│   ├── trigger_engine.py         # Algorithm 1 — trigger parsing
+│   ├── precedence_resolver.py    # Algorithm 2 — multi-framework precedence
+│   ├── technique_selector.py     # Technique normalisation and retained/deleted logic
+│   ├── rule_engine.py            # Algorithm 1 — full pipeline + audit generation
 │   └── metrics.py                # DVRR, ETR, MGI, RJC
 ├── data/
-│   ├── salescenariotemplate.xlsx      # 254 elements across 10 steps
-│   └── purchasescenariotemplate.xlsx  # 171 elements across 8 active steps
-├── output/                       # Generated audit trails (JSON)
-├── run.py                        # Unified runner — auto-detects complete vs abandoned
-└── tests/                        # 74 unit and integration tests
+│   ├── salescenariotemplate.xlsx      # 254 elements, 10 steps
+│   └── purchasescenariotemplate.xlsx  # 171 elements, 8 active steps
+├── output/                       # Audit trail JSON files (generated at runtime)
+├── run.py                        # Evaluation runner
+├── requirements.txt
+└── tests/
+    ├── test_classification.py
+    ├── test_precedence.py
+    ├── test_rule_engine.py
+    └── test_metrics.py
 ```
 
-## Algorithms
+---
 
-- **Algorithm 1** (Rule Engine Decision Flow): [sbcdm/rule_engine.py](sbcdm/rule_engine.py)
-- **Algorithm 2** (Multi-Regulatory Precedence Resolution): [sbcdm/precedence_resolver.py](sbcdm/precedence_resolver.py)
-- **Classification Engine**: [sbcdm/classification_engine.py](sbcdm/classification_engine.py)
-- **Metrics (DVRR, ETR, MGI, RJC)**: [sbcdm/metrics.py](sbcdm/metrics.py)
+## Getting Started
 
-## Usage
-
+**Install dependencies:**
 ```bash
-# Full evaluation — both scenarios, auto-detected as complete transactions
-python run.py
-
-# Single file
-python run.py --file data/purchasescenariotemplate.xlsx
-
-# Simulate abandoned transaction (edge case) — same pipeline, capped at a stage
-python run.py --abandon-at pre_exchange       # survey/enquiry failure
-python run.py --abandon-at risk_assessment    # AML/KYC flag
+pip install -r requirements.txt
 ```
 
-The runner detects completion status automatically: if the highest stage present
-in the loaded elements is `completion` or `post_completion`, it's a complete
-transaction; otherwise it reports as abandoned at the last stage reached.
+**Run the full evaluation:**
+```bash
+python run.py
+```
 
-## Running Tests
+This processes both scenario files, prints per-scenario results and a combined
+summary table, and writes audit trails to `output/`.
 
+**Single scenario:**
+```bash
+python run.py --file data/purchasescenariotemplate.xlsx
+```
+
+**Simulate an abandoned transaction:**
+```bash
+python run.py --abandon-at pre_exchange      # exchange failure — survey findings
+python run.py --abandon-at risk_assessment   # AML/KYC flag raised
+```
+
+Complete and abandoned transactions use the same rule engine pipeline.  The
+`--abandon-at` flag simply limits which elements are loaded; the runner then
+auto-detects the highest stage present and labels the run accordingly.
+
+**Run tests:**
 ```bash
 pytest tests/ -v
 ```
 
-All 74 tests pass, including:
-- Excel loading and classification normalisation
-- Retention period parsing for 20+ string formats
-- Framework precedence resolution (monotonicity property)
-- Full purchase scenario: 171 elements, 100 retained, DVRR=41.5%
-- RJC=100% (architecturally guaranteed by audit generation)
+---
 
-## Quantitative Results (Table 2 Reproduction)
+## Algorithms
 
-| Scenario | Elements | Retained | DVRR   | ETR      | MGI   | RJC    |
-|----------|----------|----------|--------|----------|-------|--------|
-| Sale     | 254      | 161 (63%)| 36.6%  | ~1115d   | 48.8% | 100.0% |
-| Purchase | 171      | 100 (58%)| 41.5%  | ~1198d   | 53.2% | 100.0% |
-| Average  | 212      | 130      | 39.1%  | ~1156d   | 51.0% | 100.0% |
+**Algorithm 1 — Rule Engine Decision Flow** ([sbcdm/rule_engine.py](sbcdm/rule_engine.py))
 
-**Paper targets (Table 2):** Purchase DVRR=41.5% ✓, Purchase retained=100/171 ✓, RJC=100% ✓
+For each data element:
+1. Classify as Purpose-Served, Legal-Obligation, or Verification
+2. Evaluate the trigger event that initiates minimisation
+3. Resolve multi-regulatory precedence to determine the governing retention period
+4. Select the appropriate minimisation technique
+5. Produce an immutable audit record
 
-## Metrics Definitions
+**Algorithm 2 — Multi-Regulatory Precedence Resolution** ([sbcdm/precedence_resolver.py](sbcdm/precedence_resolver.py))
 
-- **DVRR** (Data Volume Reduction Ratio): Fraction of elements no longer retained under SB-CDM vs uniform 7-year baseline
-- **ETR** (Exposure Time Reduction): Average reduction in retention duration per element vs baseline (floored at 0)
-- **MGI** (Minimisation Granularity Index): Fraction of all elements where retained elements receive tailored (non-7yr) retention periods
-- **RJC** (Retention Justification Coverage): Fraction of retained elements with explicit regulatory justification (always 100%)
+Identifies all applicable regulatory frameworks for an element, then selects the
+one with the longest retention period as the governing framework (most-restrictive-
+requirement rule).  Elements with retention ≥ 6 years, or containing high-sensitivity
+personal data, are directed to encrypted archival.
 
-## Regulatory Frameworks
+---
 
-| Framework | Period | Reference |
-|-----------|--------|-----------|
-| GDPR      | 1 year (default) | Art 5(1)(e) |
-| MLR 2017  | 5 years | Regulation 40 |
-| SRA Code  | 6 years | Paragraph 8.3 |
-| HMRC      | 6 years | Self-Assessment |
-| Property Law | 12 years | Limitation Act 1980 s.8(1) |
+## Metrics
 
-The most restrictive applicable framework governs each element's retention period (Algorithm 2 monotonicity property).
+Four metrics quantify the framework's performance against a baseline of uniform
+seven-year retention (Section 3.5).
+
+| Metric | Formula | Purchase result |
+|--------|---------|-----------------|
+| DVRR — Data Volume Reduction Ratio | `(total − retained) / total × 100` | 41.5% |
+| ETR — Exposure Time Reduction | `mean( max(0, 2555 − T_i) )` | ~1198 days |
+| MGI — Minimisation Granularity Index | `retained_with_tailored_period / total × 100` | ~53% |
+| RJC — Retention Justification Coverage | `justified / retained × 100` | 100% |
+
+RJC is architecturally guaranteed to be 100% because the rule engine always
+populates the justification field before writing the audit record.
+
+---
 
 ## Audit Trail Format
 
-Each processed element produces a JSON audit record:
+Every element produces a JSON record written to `output/`:
 
 ```json
 {
-  "element": "executed_10901290_2024_001",
+  "element": "Executed contracts (both parts)",
   "classification": "Legal-Obligation",
-  "frameworks": ["property-12yr", "SRA-6yr", "GDPR-Art5(1)(c)"],
+  "frameworks": ["property-12yr", "SRA-6yr"],
   "precedence": "property",
   "retention": "12yr",
   "justification": "Limitation Act 1980 s.8(1)",
@@ -131,24 +155,19 @@ Each processed element produces a JSON audit record:
 }
 ```
 
-Audit trails are saved to `output/sale_audit_trail.json` and `output/purchase_audit_trail.json`.
+---
 
-## Edge Cases (Section 4.5)
+## Data
 
-The same pipeline handles complete and abandoned transactions — the runner
-auto-detects which based on the stages present in the loaded data:
+The `data/` directory contains the scenario workbooks used in the evaluation.
+Each workbook has ten "Step N" sheets covering the full conveyancing workflow,
+plus a "Scenario Info" sheet with transaction metadata.
 
-```bash
-# Exchange failure — abandoned during pre-exchange (survey findings)
-python run.py --abandon-at pre_exchange
+Rows where the Classification column is empty are section headers inserted for
+readability in the spreadsheet; the data loader skips them automatically.
 
-# Risk assessment failure — AML flag raised
-python run.py --abandon-at risk_assessment
-```
-
-Purpose-Served data is minimised regardless of outcome; Legal-Obligation and
-Verification data is preserved per regulatory requirements.
+---
 
 ## License
 
-[Your license]
+MIT
