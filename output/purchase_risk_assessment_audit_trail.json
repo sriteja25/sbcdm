@@ -1,0 +1,1329 @@
+[
+  {
+    "element": "Reminder data for forms",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "14d",
+    "justification": "Operational tracking complete",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Form step data",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "14d",
+    "justification": "Final forms submitted",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Session data",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "immediate",
+    "justification": "No retention requirement; GDPR minimization",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Client access data",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "14d",
+    "justification": "Portal access ended",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "OTP data",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "immediate",
+    "justification": "Security purpose served",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Form tracking data",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "14d",
+    "justification": "Forms completed",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Draft signatures",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "30d",
+    "justification": "Final executed versions retained",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Client Email",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "14d",
+    "justification": "Transaction complete",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Client Phone",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "14d",
+    "justification": "Contact details no longer required",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Solicitor Email",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "14d",
+    "justification": "Internal contact obsolete",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Final executed signatures",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "property-12yr"
+    ],
+    "precedence": "property",
+    "retention": "12yr",
+    "justification": "Real Property Limitation Act 1980; contract enforceability",
+    "technique": "Encrypted_Archive",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Legal signature data/metadata",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "12yr",
+    "justification": "Contract formation evidence",
+    "technique": "Encrypted_Archive",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Property address",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "property-12yr"
+    ],
+    "precedence": "property",
+    "retention": "12yr",
+    "justification": "Core transaction identifier",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Purchase price",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "HMRC-6yr",
+      "SRA-accounts-6yr"
+    ],
+    "precedence": "HMRC",
+    "retention": "6yr",
+    "justification": "SRCA accounts + HMRC SDLT",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Property tenure",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "property-12yr"
+    ],
+    "precedence": "property",
+    "retention": "12yr",
+    "justification": "Property rights classification",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Client ID (hashed)",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "MLR-5yr",
+      "SRA-accounts-6yr"
+    ],
+    "precedence": "SRA-accounts",
+    "retention": "6yr",
+    "justification": "SRCA + AML",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Matter reference",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "SRA-accounts-6yr"
+    ],
+    "precedence": "SRA-accounts",
+    "retention": "7yr",
+    "justification": "SRCA record-keeping",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Solicitor ID",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "SRA-6yr"
+    ],
+    "precedence": "SRA",
+    "retention": "7yr",
+    "justification": "Professional indemnity",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Client Name",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "MLR-5yr",
+      "SRA-accounts-6yr"
+    ],
+    "precedence": "SRA-accounts",
+    "retention": "6yr",
+    "justification": "SRCA + AML (pseudonymized after closure)",
+    "technique": "Pseudonymize",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Solicitor Name",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "SRA-6yr",
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "SRA",
+    "retention": "6yr",
+    "justification": "Professional accountability (pseudonymized)",
+    "technique": "Pseudonymize",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Supervisor assignment",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "14d",
+    "justification": "Supervisory function complete",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Branch assignment",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "14d",
+    "justification": "Internal organizational data",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Department assignment",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "14d",
+    "justification": "Workflow routing complete",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Completion target date",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "14d",
+    "justification": "Estimate superseded by actual",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "File setup user/timestamp",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "90d",
+    "justification": "File creation logged",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Chain status details",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "30d",
+    "justification": "Chain completed/resolved",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Estimated exchange date",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "14d",
+    "justification": "Actual exchange date recorded",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Purchase price",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "HMRC-6yr",
+      "SRA-accounts-6yr"
+    ],
+    "precedence": "HMRC",
+    "retention": "6yr",
+    "justification": "SRCA accounts + HMRC SDLT",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Mortgage offer reference",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "property-12yr"
+    ],
+    "precedence": "property",
+    "retention": "12yr",
+    "justification": "Third-party lender obligations; Real Property Limitation Act",
+    "technique": "Encrypted_Archive",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Matter reference number",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "SRA-accounts-6yr"
+    ],
+    "precedence": "SRA-accounts",
+    "retention": "7yr",
+    "justification": "SRCA record-keeping",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Transaction type classification",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "SRA-6yr"
+    ],
+    "precedence": "SRA",
+    "retention": "7yr",
+    "justification": "SRA reporting; professional indemnity",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Property details for screening",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "90d",
+    "justification": "Screening purpose served",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Seller's solicitor details for screening",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "90d",
+    "justification": "Screening complete",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Conflict check date",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "SRA-6yr"
+    ],
+    "precedence": "SRA",
+    "retention": "7yr",
+    "justification": "SRA audit trail",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Conflict check result",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "SRA-6yr"
+    ],
+    "precedence": "SRA",
+    "retention": "7yr",
+    "justification": "SRA compliance",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Conflict check performer",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "SRA-6yr",
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "SRA",
+    "retention": "7yr",
+    "justification": "Professional accountability",
+    "technique": "Pseudonymize",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Conflict check details/notes",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "SRA-6yr"
+    ],
+    "precedence": "SRA",
+    "retention": "7yr",
+    "justification": "Professional indemnity evidence",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Seller's solicitor details",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "6yr",
+    "justification": "Transaction linkage",
+    "technique": "Pseudonymize",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Conflict override justification",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "SRA-6yr"
+    ],
+    "precedence": "SRA",
+    "retention": "7yr",
+    "justification": "SRA compliance if override occurred",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Risk Assessment Form - Overall",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "MLR-5yr"
+    ],
+    "precedence": "MLR",
+    "retention": "5yr",
+    "justification": "Money Laundering Regulations 2017",
+    "technique": "Encrypted_Archive",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Risk Assessment Score/Rating",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "MLR-5yr"
+    ],
+    "precedence": "MLR",
+    "retention": "5yr",
+    "justification": "MLR 2017 risk-based approach",
+    "technique": "Encrypted_Archive",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Risk Factors Identified",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "MLR-5yr"
+    ],
+    "precedence": "MLR",
+    "retention": "5yr",
+    "justification": "MLR 2017 risk assessment",
+    "technique": "Encrypted_Archive",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "EDD Documents/Evidence",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "MLR-5yr"
+    ],
+    "precedence": "MLR",
+    "retention": "5yr",
+    "justification": "MLR 2017 if EDD triggered",
+    "technique": "Encrypted_Archive",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Risk Assessment Date",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "MLR-5yr"
+    ],
+    "precedence": "MLR",
+    "retention": "5yr",
+    "justification": "MLR 2017 timing",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Enhanced Due Diligence Flag",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "MLR-5yr"
+    ],
+    "precedence": "MLR",
+    "retention": "5yr",
+    "justification": "MLR 2017 enhanced checks",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "PEP Check Result",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "MLR-5yr"
+    ],
+    "precedence": "MLR",
+    "retention": "5yr",
+    "justification": "MLR 2017 PEP requirement",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Sanctions Screening Result",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "MLR-5yr"
+    ],
+    "precedence": "MLR",
+    "retention": "5yr",
+    "justification": "MLR 2017 sanctions screening",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Adverse Media Check Result",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "MLR-5yr"
+    ],
+    "precedence": "MLR",
+    "retention": "5yr",
+    "justification": "MLR 2017 adverse media",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Fee Earner Conducting Assessment",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "MLR-5yr",
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "MLR",
+    "retention": "5yr",
+    "justification": "AML accountability",
+    "technique": "Pseudonymize",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "SOF Form - Client Title",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "30d",
+    "justification": "Identity verified; title not required",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "SOF Form - Authorization to Inform Lender",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "90d",
+    "justification": "Information shared; consent served",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Bank Statements (uploaded files)",
+    "classification": "Verification",
+    "frameworks": [
+      "MLR-5yr"
+    ],
+    "precedence": "MLR",
+    "retention": "90d",
+    "justification": "MLR 2017 verification certificate sufficient",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Bonus Documentation",
+    "classification": "Verification",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "90d",
+    "justification": "Verification completed; certificate retained",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Sale Proceeds Documentation",
+    "classification": "Verification",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "90d",
+    "justification": "Verification certificate sufficient",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Gift Documentation",
+    "classification": "Verification",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "90d",
+    "justification": "Gift verification completed",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Savings Account Statements",
+    "classification": "Verification",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "90d",
+    "justification": "Verification certificate sufficient",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Investment Redemption Statements",
+    "classification": "Verification",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "90d",
+    "justification": "Verification completed",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Inheritance Documentation",
+    "classification": "Verification",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "1yr",
+    "justification": "Summary sufficient after verification",
+    "technique": "Reduction",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Mortgage Deposit Confirmation",
+    "classification": "Verification",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "90d",
+    "justification": "Lender confirmation verified",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Help to Buy ISA Statement",
+    "classification": "Verification",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "90d",
+    "justification": "Scheme verification completed",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Parental Contribution Letter",
+    "classification": "Verification",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "90d",
+    "justification": "Gift verification completed",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "SOF Form (Final Executed)",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "MLR-5yr"
+    ],
+    "precedence": "MLR",
+    "retention": "5yr",
+    "justification": "MLR 2017 Reg 40 (5-year retention)",
+    "technique": "Encrypted_Archive",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "SOF Form Signature",
+    "classification": "Verification",
+    "frameworks": [
+      "MLR-5yr"
+    ],
+    "precedence": "MLR",
+    "retention": "5yr",
+    "justification": "MLR 2017 evidence requirement",
+    "technique": "Encrypted_Archive",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Source Category Selected",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "MLR-5yr"
+    ],
+    "precedence": "MLR",
+    "retention": "5yr",
+    "justification": "MLR 2017 risk-based approach",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Amount Per Source",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "MLR-5yr"
+    ],
+    "precedence": "MLR",
+    "retention": "5yr",
+    "justification": "MLR 2017 audit trail",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "SOF Signature Date",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "MLR-5yr"
+    ],
+    "precedence": "MLR",
+    "retention": "5yr",
+    "justification": "MLR 2017 timing evidence",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Bank Statements Verification Certificate",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "MLR-5yr"
+    ],
+    "precedence": "MLR",
+    "retention": "5yr",
+    "justification": "MLR 2017 verification occurred",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Gift Letter Verification Certificate",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "MLR-5yr"
+    ],
+    "precedence": "MLR",
+    "retention": "5yr",
+    "justification": "MLR 2017 gift verification",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Total Purchase Funds Verified",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "MLR-5yr"
+    ],
+    "precedence": "MLR",
+    "retention": "5yr",
+    "justification": "MLR 2017 funds total match",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Client ID Document (uploaded)",
+    "classification": "Verification",
+    "frameworks": [
+      "MLR-5yr"
+    ],
+    "precedence": "MLR",
+    "retention": "90d",
+    "justification": "MLR 2017 verification certificate sufficient",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Proof of Address (uploaded)",
+    "classification": "Verification",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "90d",
+    "justification": "Verification certificate sufficient",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "ID Verification Certificate",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "MLR-5yr"
+    ],
+    "precedence": "MLR",
+    "retention": "5yr",
+    "justification": "MLR 2017 identity verification",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Address Verification Certificate",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "MLR-5yr"
+    ],
+    "precedence": "MLR",
+    "retention": "5yr",
+    "justification": "MLR 2017 address verification",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Draft contract versions",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "30d",
+    "justification": "Final executed contract retained",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Enquiries raised to seller",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "90d",
+    "justification": "Responses retained if material",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Routine enquiries responses",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "90d",
+    "justification": "Contract terms finalized",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "SDLT calculation worksheets",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "90d",
+    "justification": "Final SDLT return retained",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Search ordering correspondence",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "30d",
+    "justification": "Search results retained",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Negotiation emails (routine)",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "60d",
+    "justification": "Final agreed terms retained",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Mortgage offer preliminary",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "30d",
+    "justification": "Final mortgage offer retained",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Valuation report (lender's)",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "90d",
+    "justification": "Valuation purpose served",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Mortgage instructions receipt",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "30d",
+    "justification": "Instructions actioned",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Survey report coordination",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "90d",
+    "justification": "Survey considered in decision",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Draft completion statement",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "30d",
+    "justification": "Final completion statement retained",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Stamp Duty calculation emails",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "90d",
+    "justification": "Final SDLT return retained",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Property viewing notes",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "30d",
+    "justification": "Decision made; notes obsolete",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Seller's disclosure responses",
+    "classification": "Purpose-Served",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "90d",
+    "justification": "Material matters in contract",
+    "technique": "Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Title documents (Official Copies)",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "property-12yr"
+    ],
+    "precedence": "property",
+    "retention": "12yr",
+    "justification": "Real Property Limitation Act 1980",
+    "technique": "Encrypted_Archive",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Land Registry Title Plan",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "12yr",
+    "justification": "Boundary disputes potential",
+    "technique": "Encrypted_Archive",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Special conditions agreed",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "property-12yr"
+    ],
+    "precedence": "property",
+    "retention": "12yr",
+    "justification": "Contract enforceability",
+    "technique": "Encrypted_Archive",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Material enquiries responses",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "6yr",
+    "justification": "Material disclosure evidence",
+    "technique": "Encrypted_Archive",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Charges register",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "property-12yr"
+    ],
+    "precedence": "property",
+    "retention": "6yr",
+    "justification": "Property charges evidence",
+    "technique": "Encrypted_Archive",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Mortgage offer (final)",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "12yr",
+    "justification": "Third-party lender obligations",
+    "technique": "Encrypted_Archive",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Survey report (structural)",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "6yr",
+    "justification": "Purchase decision evidence",
+    "technique": "Encrypted_Archive",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Local Authority Search",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "1yr",
+    "justification": "Planning context; summary sufficient after 2 years",
+    "technique": "Partial_Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Drainage Search",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "1yr",
+    "justification": "Drainage context; summary sufficient",
+    "technique": "Partial_Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Environmental Search",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "1yr",
+    "justification": "Environmental context; summary sufficient",
+    "technique": "Partial_Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Water Search",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "1yr",
+    "justification": "Utilities context; summary sufficient",
+    "technique": "Partial_Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Coal Mining Search",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "1yr",
+    "justification": "Mining context if applicable",
+    "technique": "Partial_Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Chancel Repair Search",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "1yr",
+    "justification": "Liability context if applicable",
+    "technique": "Partial_Delete",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Title number",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "property-12yr"
+    ],
+    "precedence": "property",
+    "retention": "12yr",
+    "justification": "Property identification",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Restrictions register",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "6yr",
+    "justification": "Title restrictions evidence",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Rights and easements",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "property-12yr"
+    ],
+    "precedence": "property",
+    "retention": "12yr",
+    "justification": "Real property rights",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Covenant information",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "12yr",
+    "justification": "Extended limitation period",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Leasehold details (if applicable)",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "12yr",
+    "justification": "Lease obligations",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Mortgage conditions accepted",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "12yr",
+    "justification": "Third-party lender obligations",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Deposit amount agreed",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "6yr",
+    "justification": "Contract deposit evidence",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Completion date agreed (pre-exchange)",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "6yr",
+    "justification": "Contract completion date",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "Contract price agreed",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "GDPR-Art5(1)(c)"
+    ],
+    "precedence": "GDPR",
+    "retention": "6yr",
+    "justification": "Contract price evidence",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  },
+  {
+    "element": "SDLT liability calculation",
+    "classification": "Legal-Obligation",
+    "frameworks": [
+      "HMRC-6yr"
+    ],
+    "precedence": "HMRC",
+    "retention": "6yr",
+    "justification": "HMRC tax calculation",
+    "technique": "Retain",
+    "date": "2026-04-03"
+  }
+]

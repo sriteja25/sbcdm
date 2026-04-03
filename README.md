@@ -10,7 +10,7 @@ Implementation of the SB-CDM framework from:
 
 ```bash
 pip install -r requirements.txt
-python run_evaluation.py
+python run.py
 ```
 
 ## What This Does
@@ -43,8 +43,7 @@ sbcdm/
 │   ├── salescenariotemplate.xlsx      # 254 elements across 10 steps
 │   └── purchasescenariotemplate.xlsx  # 171 elements across 8 active steps
 ├── output/                       # Generated audit trails (JSON)
-├── run_evaluation.py             # Reproduces Table 2 from paper
-├── run_edge_cases.py             # Failed transaction validation (Section 4.5)
+├── run.py                        # Unified runner — auto-detects complete vs abandoned
 └── tests/                        # 74 unit and integration tests
 ```
 
@@ -54,6 +53,24 @@ sbcdm/
 - **Algorithm 2** (Multi-Regulatory Precedence Resolution): [sbcdm/precedence_resolver.py](sbcdm/precedence_resolver.py)
 - **Classification Engine**: [sbcdm/classification_engine.py](sbcdm/classification_engine.py)
 - **Metrics (DVRR, ETR, MGI, RJC)**: [sbcdm/metrics.py](sbcdm/metrics.py)
+
+## Usage
+
+```bash
+# Full evaluation — both scenarios, auto-detected as complete transactions
+python run.py
+
+# Single file
+python run.py --file data/purchasescenariotemplate.xlsx
+
+# Simulate abandoned transaction (edge case) — same pipeline, capped at a stage
+python run.py --abandon-at pre_exchange       # survey/enquiry failure
+python run.py --abandon-at risk_assessment    # AML/KYC flag
+```
+
+The runner detects completion status automatically: if the highest stage present
+in the loaded elements is `completion` or `post_completion`, it's a complete
+transaction; otherwise it reports as abandoned at the last stage reached.
 
 ## Running Tests
 
@@ -116,17 +133,21 @@ Each processed element produces a JSON audit record:
 
 Audit trails are saved to `output/sale_audit_trail.json` and `output/purchase_audit_trail.json`.
 
-## Edge Cases
+## Edge Cases (Section 4.5)
+
+The same pipeline handles complete and abandoned transactions — the runner
+auto-detects which based on the stages present in the loaded data:
 
 ```bash
-python run_edge_cases.py
+# Exchange failure — abandoned during pre-exchange (survey findings)
+python run.py --abandon-at pre_exchange
+
+# Risk assessment failure — AML flag raised
+python run.py --abandon-at risk_assessment
 ```
 
-Simulates two failed transaction scenarios (Section 4.5):
-- **Exchange Failure** (25 days): Transaction abandoned during pre-exchange due to survey findings
-- **Risk Assessment Failure** (17 days): AML flag raised during risk assessment
-
-Both demonstrate that Purpose-Served data is minimised regardless of transaction outcome, while Legal-Obligation and Verification data is preserved per regulatory requirements.
+Purpose-Served data is minimised regardless of outcome; Legal-Obligation and
+Verification data is preserved per regulatory requirements.
 
 ## License
 
